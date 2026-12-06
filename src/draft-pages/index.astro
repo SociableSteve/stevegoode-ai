@@ -1,0 +1,83 @@
+---
+import { KnowledgeHome } from '@stevegoode/design-system';
+import Layout from '../layouts/Layout.astro';
+
+const featured = {
+  category: 'Perspective · Editorial draft',
+  title: 'AI adoption is not the outcome',
+  summary:
+    'Giving engineers AI tools is not the same as improving engineering. To understand effectiveness, we need to follow the whole workflow — including the decisions, review and quality that surround it.',
+  href: '/thinking/adoption-is-not-the-outcome/',
+};
+const topics = [
+  {
+    title: 'Introducing AI into engineering',
+    summary: 'Choose the right workflow and conditions for adoption.',
+    href: '/guidance/introducing-ai/',
+  },
+  {
+    title: 'Measuring AI effectiveness',
+    summary: 'Understand outcomes, not just usage.',
+    href: '/thinking/adoption-is-not-the-outcome/',
+  },
+  {
+    title: 'Developing AI-capable teams',
+    summary: 'Build judgement and practical capability.',
+  },
+  {
+    title: 'Governing AI-enabled delivery',
+    summary: 'Balance autonomy, accountability and risk.',
+  },
+];
+const contributions = [
+  {
+    category: 'Guide · Proposed approach',
+    title: 'Introducing AI into an existing engineering organisation',
+    summary: 'Choose a workflow, establish constraints and test what works.',
+    href: '/guidance/introducing-ai/',
+  },
+  {
+    category: 'Tool · Prototype',
+    title: 'AI workflow effort comparator',
+    summary: 'Compare preparation, execution, review and corrections.',
+    href: '/tools/workflow-effort/',
+  },
+  {
+    category: 'Resource · Draft',
+    title: 'AI workflow experiment planner',
+    summary: 'Plan a bounded trial and record the evidence.',
+    href: '/resources/experiment-planner/',
+  },
+];
+---
+
+<Layout
+  title="AI effectiveness"
+  path="/"
+  description="Perspectives and practical methods for engineering leaders introducing AI, improving how their teams use it, and understanding whether it is making a difference."
+>
+  <KnowledgeHome
+    eyebrow="AI effectiveness · Perspectives and practice"
+    title="Making AI effective in engineering organisations."
+    introduction="Perspectives and practical methods for engineering leaders introducing AI, improving how their teams use it, and understanding whether it is making a difference."
+    author="I’m an engineering leader working across software delivery, technical leadership, capability development and AI adoption."
+    featured={featured}
+    topics={topics}
+    contributions={contributions}
+  >
+    <div class="sg-stack">
+      <p>
+        This is my independent space for exploring how engineering organisations
+        work and how better decisions and feedback can improve outcomes.
+      </p>
+      <p>
+        <a href="https://stevegoode.engineer/">
+          Explore my broader engineering thinking →
+        </a>
+      </p>
+      <p class="sg-meta">
+        Preview edition. Content and tools are drafts for review.
+      </p>
+    </div>
+  </KnowledgeHome>
+</Layout>
