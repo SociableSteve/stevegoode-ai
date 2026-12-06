@@ -1,0 +1,167 @@
+---
+import {
+  ActionLink,
+  Button,
+  Eyebrow,
+  EvidenceMargin,
+  Section,
+  TextField,
+} from '@stevegoode/design-system';
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="AI workflow effort comparator"
+  path="/tools/workflow-effort/"
+  description="Compare manual and AI-assisted effort, including preparation, review and corrections, using your own observations."
+>
+  <div class="sg-article-heading">
+    <Eyebrow>Interactive tool · Prototype</Eyebrow>
+    <h1>AI workflow effort comparator</h1>
+    <p class="intro">
+      Compare manual and AI-assisted effort, including preparation, review and
+      corrections, using your own observations.
+    </p>
+  </div>
+  <Section>
+    <div class="sg-split">
+      <div class="worksheet">
+        <h2>Compare the whole workflow</h2>
+        <p>
+          Enter measured active human effort for comparable tasks. Use the same
+          quality threshold and time definitions. All values are in minutes;
+          nothing is stored or transmitted.
+        </p>
+        <form id="comparison">
+          <TextField
+            id="baseline-work"
+            label="Baseline preparation and execution (minutes)"
+            type="number"
+            min="0"
+            max="1000000"
+            step="any"
+            required
+          />
+          <TextField
+            id="baseline-review"
+            label="Baseline verification and corrections (minutes)"
+            type="number"
+            min="0"
+            max="1000000"
+            step="any"
+            required
+          />
+          <TextField
+            id="assisted-work"
+            label="AI-assisted preparation and execution (minutes)"
+            type="number"
+            min="0"
+            max="1000000"
+            step="any"
+            required
+          />
+          <TextField
+            id="assisted-review"
+            label="AI-assisted verification and corrections (minutes)"
+            type="number"
+            min="0"
+            max="1000000"
+            step="any"
+            required
+          />
+          <div class="sg-actions">
+            <Button type="submit">Calculate</Button>
+            <Button type="reset" variant="secondary">
+              Clear
+            </Button>
+          </div>
+        </form>
+        <noscript>
+          <p>
+            JavaScript is required to calculate the result. You can still use
+            the formula below manually.
+          </p>
+        </noscript>
+        <div class="result" role="status" id="result">
+          Enter your observations and calculate a comparison.
+        </div>
+        <h2>Interpret the result</h2>
+        <p>
+          Baseline total = baseline work + baseline review. Assisted total =
+          assisted work + assisted review. Difference = baseline total −
+          assisted total. These are effort comparisons, not financial ROI or
+          proof of value.
+        </p>
+        <div class="sg-actions">
+          <ActionLink href="/guidance/introducing-ai/">
+            Return to the guidance
+          </ActionLink>
+        </div>
+      </div>
+      <EvidenceMargin
+        kind="Proposed method"
+        context="A transparent arithmetic tool for exploring your own observations."
+        limitations="Differences in task complexity, quality, direct costs and risk can invalidate the comparison. Do not treat the result as an organisational productivity claim."
+      />
+    </div>
+  </Section>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#comparison');
+  const result = document.querySelector<HTMLElement>('#result');
+  const format = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+  if (form && result) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const values = Array.from(
+        form.querySelectorAll<HTMLInputElement>('input'),
+      ).map((field) => field.valueAsNumber);
+      const [a, b, c, d] = values;
+      if (
+        values.length !== 4 ||
+        values.some(
+          (value) => !Number.isFinite(value) || value < 0 || value > 1000000,
+        )
+      )
+        return;
+      const baseline = a + b;
+      const assisted = c + d;
+      const difference = Number((baseline - assisted).toFixed(2));
+      const change =
+        difference > 0
+          ? 'less'
+          : difference < 0
+            ? 'more'
+            : 'the same amount of';
+      result.textContent = `Baseline: ${format.format(baseline)} min. AI-assisted: ${format.format(assisted)} min. ${difference === 0 ? 'The assisted workflow required the same effort.' : `The assisted workflow required ${format.format(Math.abs(difference))} min ${change} effort.`}`;
+    });
+    form.addEventListener('reset', () => {
+      result.textContent =
+        'Enter your observations and calculate a comparison.';
+    });
+    form.addEventListener('input', () => {
+      result.textContent =
+        'Inputs changed. Calculate again to update the comparison.';
+    });
+  }
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: var(--space-4);
+    margin-block: var(--space-5);
+  }
+  .result {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: var(--space-4);
+    margin-block: var(--space-5);
+    font-weight: 650;
+  }
+  h2 + p {
+    margin-top: var(--space-3);
+  }
+</style>
