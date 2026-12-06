@@ -1,0 +1,80 @@
+---
+import {
+  ActionLink,
+  Eyebrow,
+  EvidenceMargin,
+  Section,
+} from '@stevegoode/design-system';
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Introducing AI into an existing engineering organisation"
+  path="/guidance/introducing-ai/"
+  description="Start with a real problem, establish constraints and test an approach before expanding its use."
+>
+  <div class="sg-article-heading">
+    <Eyebrow>Guidance · Proposed approach</Eyebrow>
+    <h1>Introducing AI into an existing engineering organisation</h1>
+    <p class="intro">
+      Start with a real problem, establish constraints and test an approach
+      before expanding its use.
+    </p>
+  </div>
+  <Section>
+    <div class="sg-split">
+      <article class="worksheet">
+        <h2>Begin with a real constraint</h2>
+        <p>
+          Choose a workflow with a recognisable problem, such as slow feedback
+          or repetitive preparation. Describe the outcome the team wants and
+          what it cannot compromise.
+        </p>
+        <h2>Establish the conditions</h2>
+        <p>
+          Check approved tools and data access, relevant policies, skills,
+          existing quality gates and the person accountable for accepting the
+          result. Avoid assuming that access to AI is evidence of readiness.
+        </p>
+        <h2>Run a bounded comparison</h2>
+        <p>
+          Choose comparable work and agree quality criteria before the trial.
+          Record preparation, execution, verification and corrections for both
+          approaches. Capture direct costs and limitations separately.
+        </p>
+        <h2>Learn before scaling</h2>
+        <p>
+          Review the evidence with the people doing the work. Decide whether to
+          retain, adjust or stop the approach; document what changed and when to
+          revisit it. A faster task does not establish improved organisational
+          outcomes.
+        </p>
+        <div class="sg-actions">
+          <ActionLink variant="primary" href="/tools/workflow-effort/">
+            Explore your own evidence
+          </ActionLink>
+        </div>
+        <p>
+          <ActionLink href="/resources/experiment-planner/">
+            Use the supporting worksheet
+          </ActionLink>
+        </p>
+      </article>
+      <EvidenceMargin
+        kind="Proposed method"
+        context="A practical starting approach, intended to be adapted to the team's circumstances."
+        limitations="Not a report of independent research or a validated method. Test assumptions against your own context."
+      />
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  article h2:not(:first-child) {
+    margin-top: var(--space-6);
+  }
+  article h2 + p {
+    margin-top: var(--space-3);
+    line-height: 1.75;
+  }
+</style>

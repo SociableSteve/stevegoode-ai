@@ -1,0 +1,72 @@
+---
+import {
+  ActionLink,
+  Eyebrow,
+  EvidenceMargin,
+  Section,
+} from '@stevegoode/design-system';
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="AI adoption is not the outcome"
+  path="/thinking/adoption-is-not-the-outcome/"
+  description="Why the number of people using AI tells us little about whether engineering work has improved."
+>
+  <div class="sg-article-heading">
+    <Eyebrow>Perspective · Editorial draft</Eyebrow>
+    <h1>AI adoption is not the outcome</h1>
+    <p class="intro">
+      Why the number of people using AI tells us little about whether
+      engineering work has improved.
+    </p>
+  </div>
+  <Section>
+    <div class="sg-split">
+      <article class="worksheet">
+        <h2>Adoption is a condition, not an outcome</h2>
+        <p>
+          Counting access, usage or training completion tells us something about
+          participation. It does not, on its own, tell us whether a team
+          delivers more useful, reliable software. AI adoption should be
+          understood as a change to the engineering system, not the success
+          measure for that system.
+        </p>
+        <h2>Follow the work beyond generation</h2>
+        <p>
+          A change that reduces implementation time can move effort elsewhere:
+          clarifying intent, reviewing output, verifying behaviour, or
+          correcting defects. The useful question is whether the whole workflow
+          improves without unacceptable trade-offs.
+        </p>
+        <h2>Design for judgement and feedback</h2>
+        <p>
+          People remain accountable for engineering decisions. Teams can decide
+          where AI assists, where human review is needed and which observations
+          should inform future practice. Treat the initial approach as a
+          hypothesis: measure the outcome, inspect the feedback and adapt.
+        </p>
+        <div class="sg-actions">
+          <ActionLink variant="primary" href="/guidance/introducing-ai/">
+            Apply this thinking
+          </ActionLink>
+        </div>
+      </article>
+      <EvidenceMargin
+        kind="Opinion"
+        context="Working editorial interpretation of the systemic perspective; awaiting Steve's review."
+        limitations="Not a report of independent research or a validated method. Test assumptions against your own context."
+      />
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  article h2:not(:first-child) {
+    margin-top: var(--space-6);
+  }
+  article h2 + p {
+    margin-top: var(--space-3);
+    line-height: 1.75;
+  }
+</style>

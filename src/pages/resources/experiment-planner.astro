@@ -1,0 +1,131 @@
+---
+import {
+  ActionLink,
+  DecisionLens,
+  Eyebrow,
+  EvidenceMargin,
+  Section,
+} from '@stevegoode/design-system';
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="AI workflow experiment planner"
+  path="/resources/experiment-planner/"
+  description="Plan a bounded AI workflow experiment, including quality, total effort, costs and a stop or continue decision."
+>
+  <div class="sg-article-heading sg-split">
+    <div>
+      <Eyebrow>Worksheet · Proposed method</Eyebrow>
+      <h1>AI workflow experiment planner</h1>
+      <p class="intro">
+        Use this worksheet with your team before running a trial. Copy the
+        prompts into your own document or print this page. No account or data
+        entry is required.
+      </p>
+    </div>
+    <DecisionLens
+      decision="Should we continue, change or stop using AI for this workflow?"
+      prerequisites="One bounded task, approved tools and a comparable baseline."
+      outcome="A documented experiment your team can review."
+    />
+  </div>
+  <Section>
+    <div class="sg-split">
+      <div class="worksheet">
+        <h2>Plan before you run</h2>
+        <h3>1. Define the task and outcome</h3>
+        <ul>
+          <li>Workflow and task: what work is in scope? What is excluded?</li>
+          <li>
+            Desired outcome: what improvement would matter to users or the team?
+          </li>
+          <li>
+            Context and constraints: what tools, data, permissions and human
+            expertise are available?
+          </li>
+        </ul>
+        <h3>2. Establish the baseline</h3>
+        <ul>
+          <li>Current method and comparable task examples.</li>
+          <li>
+            Acceptance criteria: how will you check correctness, maintainability
+            and relevant risks?
+          </li>
+          <li>
+            Record elapsed time, active human effort and direct costs using the
+            same definitions for each approach.
+          </li>
+        </ul>
+        <h3>3. Design the AI-assisted trial</h3>
+        <ul>
+          <li>
+            Tool and model versions, task inputs, human responsibilities and
+            permitted data.
+          </li>
+          <li>
+            Review checkpoints: who checks the output, using which tests or
+            criteria?
+          </li>
+          <li>
+            Stop conditions: when must the team intervene, discard the output or
+            return to the baseline?
+          </li>
+          <li>
+            Record assumptions, differences between tasks and possible learning
+            effects.
+          </li>
+        </ul>
+        <h3>4. Agree the decision criteria</h3>
+        <ul>
+          <li>
+            Minimum acceptable quality and constraints that must not be
+            breached.
+          </li>
+          <li>
+            What improvement would justify the extra effort, cost or risk?
+          </li>
+          <li>Owner, trial duration and review date.</li>
+        </ul>
+      </div>
+      <EvidenceMargin
+        kind="Proposed method"
+        context="A starter worksheet for an engineering team comparing a workflow with and without AI assistance."
+        limitations="Not a validated assessment or a universal productivity measure. Adjust the trial to your context and avoid generalising from one task."
+      />
+    </div>
+  </Section>
+  <Section>
+    <div class="worksheet">
+      <h2>Record and review</h2>
+      <h3>5. Capture observations</h3>
+      <ul>
+        <li>
+          Baseline and assisted results against the same acceptance criteria.
+        </li>
+        <li>
+          Total effort: preparation, execution, verification, corrections and
+          handover.
+        </li>
+        <li>
+          Direct costs, failures, interventions and unexpected consequences.
+        </li>
+        <li>Sources of uncertainty and changes made during the trial.</li>
+      </ul>
+      <h3>6. Make a decision</h3>
+      <p>
+        Continue, modify or stop? Explain the evidence, trade-offs and remaining
+        questions. Assign one next action, its owner and the next review date.
+      </p>
+      <p>
+        Do not treat faster generation alone as proof of better engineering
+        outcomes.
+      </p>
+      <div class="sg-actions">
+        <ActionLink href="/guidance/introducing-ai/">
+          Return to the guidance
+        </ActionLink>
+      </div>
+    </div>
+  </Section>
+</Layout>
