@@ -128,7 +128,7 @@ import Layout from '../../layouts/Layout.astro';
         return;
       const baseline = a + b;
       const assisted = c + d;
-      const difference = baseline - assisted;
+      const difference = Number((baseline - assisted).toFixed(2));
       const change =
         difference > 0
           ? 'less'

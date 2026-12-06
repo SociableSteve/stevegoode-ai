@@ -74,6 +74,29 @@ test('the reader can move from systemic thinking through guidance to a working t
   );
 });
 
+test('decimal totals that display equally report the same effort in either order', async ({
+  page,
+}) => {
+  await page.goto('/tools/workflow-effort/');
+  for (const values of [
+    ['0.1', '0.2', '0.3', '0'],
+    ['0.3', '0', '0.1', '0.2'],
+  ]) {
+    for (const [index, id] of [
+      'baseline-work',
+      'baseline-review',
+      'assisted-work',
+      'assisted-review',
+    ].entries()) {
+      await page.locator(`#${id}`).fill(values[index]);
+    }
+    await page.getByRole('button', { name: 'Calculate' }).click();
+    await expect(page.getByRole('status')).toContainText(
+      'The assisted workflow required the same effort.',
+    );
+  }
+});
+
 test('supporting resource remains accessible without leading the homepage', async ({
   page,
 }) => {
